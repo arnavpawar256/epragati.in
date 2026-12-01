@@ -189,6 +189,117 @@ nav.main.compact-nav > ul :is(a, button, summary):focus-visible {
 }
 </style>
 
+
+<style id="subtab-grid-styles">
+nav.main.compact-nav .subtab-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  align-items: start;
+  margin-block: 10px;
+}
+@media (min-width: 740px) {
+  nav.main.compact-nav .subtab-grid:not(#english-speaking, .paired-actions) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1000px) {
+  nav.main.compact-nav .subtab-grid:not(#english-speaking, .paired-actions, .practice-options) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+nav.main.compact-nav .subtab-grid > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+nav.main.compact-nav #career-guide .subtab-grid > details {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+}
+nav.main.compact-nav .subtab-grid > :nth-child(4n + 1) {
+  --card-fill: #FDE7AA;
+  --card-ink: #563611;
+  --card-line: #A3681F;
+}
+nav.main.compact-nav .subtab-grid > :nth-child(4n + 2) {
+  --card-fill: #D8EFDF;
+  --card-ink: #174A34;
+  --card-line: #397B59;
+}
+nav.main.compact-nav .subtab-grid > :nth-child(4n + 3) {
+  --card-fill: #E8DFF6;
+  --card-ink: #432B60;
+  --card-line: #79549C;
+}
+nav.main.compact-nav .subtab-grid > :nth-child(4n + 4) {
+  --card-fill: #D9EAFB;
+  --card-ink: #203F65;
+  --card-line: #4D75A3;
+}
+nav.main.compact-nav .hub-panel .subtab-grid > a,
+nav.main.compact-nav .hub-panel .subtab-grid > details > summary {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  min-height: 86px;
+  aspect-ratio: 5 / 4;
+  margin: 0;
+  padding: 8px !important;
+  background: var(--card-fill) !important;
+  color: var(--card-ink) !important;
+  border: 2px solid var(--card-line) !important;
+  border-radius: 10px;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+  text-decoration: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+nav.main.compact-nav .subtab-grid > details > summary {
+  cursor: pointer;
+  list-style: none;
+  touch-action: manipulation;
+}
+nav.main.compact-nav .subtab-grid > details > summary::-webkit-details-marker {
+  display: none;
+}
+nav.main.compact-nav .subtab-grid > details > summary::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+nav.main.compact-nav .subtab-grid > details[open] > summary::after {
+  transform: rotate(225deg);
+}
+nav.main.compact-nav .practice-options > details:is(:first-child, .voice)[open] {
+  grid-column: 1 / -1;
+}
+nav.main.compact-nav .practice-options > details:is(:first-child, .voice)[open] > summary {
+  aspect-ratio: auto;
+}
+nav.main.compact-nav #career-guide,
+nav.main.compact-nav #career-guide #vocational-guide {
+  padding: clamp(8px, 2vw, 16px);
+}
+nav.main.compact-nav #jobs-hub .subtab-grid > a > small {
+  color: inherit;
+}
+nav.main.compact-nav #anchoring-guide > a {
+  width: fit-content;
+}
+</style>
+
 <style id="monthly-calendar-styles">
 #monthly-calendars {
   display: grid;
@@ -260,24 +371,92 @@ nav.main.compact-nav > ul :is(a, button, summary):focus-visible {
 <article class="tile"><h3>Elicit</h3><p>उच्च शिक्षणासाठी संशोधनपर लेख शोधणे.</p><a aria-label="Elicit संकेतस्थळ उघडा" href="https://elicit.com/" rel="noopener noreferrer" target="_blank">संकेतस्थळ उघडा ↗</a></article>
 <article class="tile"><h3>Google Teachable Machine</h3><p>शिक्षकांच्या मार्गदर्शनाखाली मशीन लर्निंगची ओळख.</p><a aria-label="Google Teachable Machine संकेतस्थळ उघडा" href="https://teachablemachine.withgoogle.com/" rel="noopener noreferrer" target="_blank">संकेतस्थळ उघडा ↗</a></article>
 </div><p class="note">ही बाह्य संकेतस्थळे आहेत. सर्व साधने सर्व वयोगटांसाठी उपलब्ध असतीलच असे नाही. संबंधित वयोमर्यादा, पालकांची परवानगी आणि वापराच्या अटी तपासाव्यात. काही सुविधा सशुल्क असू शकतात. लिंक व मोफत सुविधांची प्रत्यक्ष अद्ययावत पडताळणी केलेली नाही.</p></section><section><h2>AI ला प्रश्न कसे विचारावेत?</h2><div class="tile"><ul><li>मी इयत्ता आठवीत शिकतो. प्रकाशसंश्लेषण सोप्या मराठीत उदाहरणासह समजावून सांगा.</li><li>हे गणित सोडवण्यासाठी मला एकावेळी एक सूचना द्या; अंतिम उत्तर लगेच देऊ नका.</li><li>इंग्रजी संभाषणाचा सराव घेण्यासाठी मला एकावेळी एक प्रश्न विचारा.</li><li>माझ्या उत्तरातील चुका दाखवा आणि त्यामागील कारण समजावून सांगा.</li><li>या माहितीचे अधिकृत संदर्भ द्या आणि कोणती माहिती अनिश्चित आहे ते सांगा.</li></ul></div></section><section><h2>वाचनालयासाठी AI चा उपयोग</h2><div class="tile"><ul><li>ग्रंथसूचीचे प्राथमिक वर्गीकरण व पुस्तकांचा परिचय तयार करणे.</li><li>वाचन उपक्रम, साप्ताहिक प्रश्नमंजुषा व विद्यार्थी मार्गदर्शनाचे नियोजन.</li><li>अहवाल, सूचना, निमंत्रणपत्रिका आणि CSR प्रस्तावांचे मसुदे तयार करणे.</li><li>जुन्या नोंदींचे डिजिटायझेशन आणि वेबसाइटवरील माहिती सुधारण्यास मदत.</li></ul><p>ग्रंथपालांनी AI ने तयार केलेल्या नोंदी मूळ पुस्तकांशी तपासाव्यात. सभासदांची वैयक्तिक माहिती बाह्य AI सेवांमध्ये अपलोड करू नये.</p></div></section><section class="note"><h2>पाच सुवर्णनियम</h2><ol><li>प्रथम स्वतः विचार करा.</li><li>AI कडून मार्गदर्शन घ्या.</li><li>पुस्तके, शिक्षक व अधिकृत स्रोतांद्वारे माहिती तपासा.</li><li>स्वतःच्या शब्दांत उत्तर लिहा; आवश्यक असल्यास AI वापराचा उल्लेख करा.</li><li>गोपनीयता, प्रताधिकार आणि डिजिटल सुरक्षितता जपा.</li></ol><strong>AI चा उपयोग विचारशक्ती वाढवण्यासाठी करा, विचार करण्याचे टाळण्यासाठी नव्हे.</strong></section></div></div></li>
-<li id="career-hub" class="hub-panel" hidden><div id="career-guide"><p>दहावी व बारावीनंतर योग्य अभ्यासक्रम निवडण्यासाठी प्राथमिक मार्गदर्शक. सर्व विद्यार्थ्यांसाठी खुली माहिती.</p><label for="career-q">अभ्यासक्रम शोधा</label><input id="career-q" placeholder="उदा. Computer, Nursing, कला"/><p aria-live="polite" id="career-status"></p><details class="course"><summary>दहावीनंतर काय?</summary><dl><dt>अकरावी विज्ञान</dt><dd>गणित / जीवशास्त्र; पुढे अभियांत्रिकी, आरोग्य, संशोधन</dd><dt>अकरावी वाणिज्य</dt><dd>लेखा, वित्त, व्यवस्थापन</dd><dt>अकरावी कला</dt><dd>भाषा, समाजशास्त्र, विधी, प्रशासन</dd><dt>पदविका (Polytechnic)</dt><dd>साधारण ३ वर्षे; पुढे रोजगार किंवा पात्रतेनुसार पदवीच्या द्वितीय वर्षात प्रवेश</dd><dt>ITI</dt><dd>व्यवसायानुसार १–२ वर्षे; पात्रता ट्रेडनुसार</dd></dl></details><details class="course"><summary>शासकीय तंत्रनिकेतन</summary><dl><dt>Civil</dt><dd>संस्थेच्या अधिकृत अभ्यासक्रम यादीत उपलब्धता तपासा</dd><dt>Mechanical</dt><dd>संस्थेच्या अधिकृत अभ्यासक्रम यादीत उपलब्धता तपासा</dd><dt>Electrical</dt><dd>संस्थेच्या अधिकृत अभ्यासक्रम यादीत उपलब्धता तपासा</dd><dt>Computer</dt><dd>संस्थेच्या अधिकृत अभ्यासक्रम यादीत उपलब्धता तपासा</dd><dt>Information Technology</dt><dd>संस्थेच्या अधिकृत अभ्यासक्रम यादीत उपलब्धता तपासा</dd><dt>Electronics &amp; Telecommunication</dt><dd>संस्थेच्या अधिकृत अभ्यासक्रम यादीत उपलब्धता तपासा</dd><dt>Mechatronics</dt><dd>संस्थेच्या अधिकृत अभ्यासक्रम यादीत उपलब्धता तपासा</dd><dt>Instrumentation</dt><dd>संस्थेच्या अधिकृत अभ्यासक्रम यादीत उपलब्धता तपासा</dd><dt>Automobile</dt><dd>संस्थेच्या अधिकृत अभ्यासक्रम यादीत उपलब्धता तपासा</dd><dt>Food Technology</dt><dd>संस्थेच्या अधिकृत अभ्यासक्रम यादीत उपलब्धता तपासा</dd><dt>Architecture Assistantship</dt><dd>संस्थेच्या अधिकृत अभ्यासक्रम यादीत उपलब्धता तपासा</dd><dt>AI &amp; Machine Learning</dt><dd>संस्थेच्या अधिकृत अभ्यासक्रम यादीत उपलब्धता तपासा</dd></dl><h2>प्रवेश, शुल्क व सुविधा</h2><p>प्रथम वर्षासाठी सामान्यतः SSC मध्ये किमान ३५% गुण व CAP प्रक्रिया लागू असते. प्रत्यक्ष कटऑफ वेगळा असतो. शुल्काचा पूर्वीचा संदर्भ अंदाज ₹७,५५० वार्षिक आहे; चालू वर्षाचे अधिकृत शुल्क अद्याप स्वतंत्रपणे पडताळलेले नाही. वसतिगृह, भोजन, प्रवास व अनामत स्वतंत्र असू शकतात.</p><p>संस्था: <a href="https://www.gpk.ac.in/">शासकीय तंत्रनिकेतन कराड</a> · <a href="https://gpmiraj.ac.in/">शासकीय तंत्रनिकेतन मिरज</a>. कोल्हापूरसह इतर संस्थांची यादी DTE वर तपासा.</p><p>प्रवेशापूर्वी शाखा, जागा, कटऑफ, प्रयोगशाळा, ग्रंथालय, वसतिगृह, शुल्क व प्लेसमेंटची माहिती तपासा.</p></details><details class="course"><summary>बारावी विज्ञान – PCM</summary><dl><dt>BE/BTech</dt><dd>४ वर्षे; JEE / MHT-CET</dd><dt>B.Arch</dt><dd>५ वर्षे; लागू अभिक्षमता परीक्षा</dd><dt>B.Sc. / BCA</dt><dd>३–४ वर्षे; पात्रतेनुसार</dd><dt>B.Pharm</dt><dd>४ वर्षे; लागू प्रवेश प्रक्रिया</dd><dt>B.Design</dt><dd>४ वर्षे; संस्थेनुसार</dd><dt>B.Stat / B.Math</dt><dd>संस्थेनुसार</dd><dt>थेट द्वितीय वर्ष पदविका</dt><dd>विषय व पात्रतेनुसार</dd></dl></details><details class="course"><summary>बारावी विज्ञान – PCB</summary><dl><dt>MBBS / BDS / BAMS / BHMS</dt><dd>NEET-UG; अभ्यासक्रमानुसार कालावधी</dd><dt>B.Sc. Nursing</dt><dd>४ वर्षे; लागू प्रवेश परीक्षा</dd><dt>B.Pharm / D.Pharm</dt><dd>४ / २ वर्षे</dd><dt>BPT / Allied Health</dt><dd>मान्यताप्राप्त संस्थेचे नियम तपासा</dd><dt>B.Sc. Agriculture</dt><dd>४ वर्षे</dd><dt>BVSc &amp; AH</dt><dd>साधारण ५.५ वर्षे</dd></dl></details><details class="course"><summary>बारावी वाणिज्य</summary><dl><dt>B.Com / BBA / BMS</dt><dd>३–४ वर्षे</dd><dt>CA / CS / CMA</dt><dd>व्यावसायिक परीक्षांचे टप्पे</dd><dt>BCA</dt><dd>विषय पात्रतेनुसार</dd><dt>B.Com LL.B.</dt><dd>५ वर्षे; लागू प्रवेश परीक्षा</dd><dt>Banking / Accounting</dt><dd>संस्थेनुसार</dd></dl></details><details class="course"><summary>बारावी कला</summary><dl><dt>BA / BSW</dt><dd>३–४ वर्षे</dd><dt>BA LL.B.</dt><dd>५ वर्षे</dd><dt>Journalism / Psychology / Economics</dt><dd>३–४ वर्षे</dd><dt>BFA</dt><dd>साधारण ४ वर्षे</dd><dt>D.El.Ed.</dt><dd>२ वर्षे; लागू पात्रता</dd><dt>Integrated Teacher Education</dt><dd>४ वर्षे; लागू प्रवेश नियम</dd></dl></details><details class="course"><summary>कौशल्य व रोजगाराभिमुख अभ्यासक्रम</summary><dl><dt>ITI ट्रेड</dt><dd>Electrician, Fitter, COPA, Draughtsman, Electronics Mechanic; पात्रता ट्रेडनुसार</dd><dt>डिजिटल कौशल्ये</dt><dd>Web development, graphic design, accounting, data analytics</dd><dt>इतर पदविका</dt><dd>Hotel management, logistics, food processing, medical laboratory technology; पात्रता व मान्यता तपासा</dd><dt>Apprenticeship</dt><dd>प्रशिक्षण व अनुभव; जाहिरातीनुसार पात्रता</dd></dl></details><details class="course"><summary>विद्यार्थिनींसाठी विशेष संधी</summary><dl><dt>सर्व शाखा खुल्या</dt><dd>अभियांत्रिकी, AI, कृषी, वित्त, विधी, संशोधन व उद्योजकता यांसह सर्व पर्याय विचारात घ्या.</dd><dt>शिक्षण शुल्क प्रतिपूर्ती</dt><dd>पात्र विद्यार्थिनींसाठी महाराष्ट्र शासनाच्या योजनांमध्ये १००% शिक्षण व परीक्षा शुल्क प्रतिपूर्ती शक्य; उत्पन्न, प्रवेश व इतर अटी तपासा.</dd><dt>AICTE Pragati</dt><dd>पात्र तांत्रिक शिक्षण घेणाऱ्या विद्यार्थिनींसाठी शिष्यवृत्ती; चालू जाहिरात तपासा.</dd><dt>वसतिगृह व प्रवास</dt><dd>सुरक्षित निवास, उपलब्ध जागा, शुल्क व वाहतूक संस्थेकडून तपासा.</dd><dt>उद्योजकता प्रशिक्षण</dt><dd>उपलब्ध प्रशिक्षण, पात्रता आणि अर्जाची माहिती अधिकृत पोर्टलवर तपासा.</dd></dl></details><section><h2>अधिकृत माहिती व अर्ज</h2><div class="links"><a href="https://dte.maharashtra.gov.in/" rel="noopener noreferrer" target="_blank">DTE महाराष्ट्र ↗</a><a href="https://msbte.org.in/" rel="noopener noreferrer" target="_blank">MSBTE ↗</a><a href="https://www.dvet.gov.in/" rel="noopener noreferrer" target="_blank">ITI – DVET ↗</a><a href="https://cetcell.mahacet.org/" rel="noopener noreferrer" target="_blank">CET Cell ↗</a><a href="https://nta.ac.in/" rel="noopener noreferrer" target="_blank">NTA ↗</a><a href="https://mahadbt.maharashtra.gov.in/" rel="noopener noreferrer" target="_blank">MahaDBT ↗</a><a href="https://scholarships.gov.in/" rel="noopener noreferrer" target="_blank">राष्ट्रीय शिष्यवृत्ती ↗</a><a href="https://www.aicte-india.org/" rel="noopener noreferrer" target="_blank">AICTE ↗</a><a href="https://www.icai.org/" rel="noopener noreferrer" target="_blank">ICAI ↗</a><a href="https://www.icsi.edu/" rel="noopener noreferrer" target="_blank">ICSI ↗</a><a href="https://icmai.in/" rel="noopener noreferrer" target="_blank">ICMAI ↗</a><a href="https://www.apprenticeshipindia.gov.in/" rel="noopener noreferrer" target="_blank">Apprenticeship India ↗</a><a href="https://swayam.gov.in/" rel="noopener noreferrer" target="_blank">SWAYAM ↗</a><a href="https://www.ncs.gov.in/" rel="noopener noreferrer" target="_blank">National Career Service ↗</a></div></section><section id="vocational-guide"><h2>व्यवसायाभिमुख शिक्षण व स्वयंरोजगार</h2><p>खालील अभ्यासक्रम संभाव्य पर्याय आहेत; स्थानिक प्रवेश उपलब्धतेची हमी नाही. अल्पमुदतीचे प्रशिक्षण काही आठवडे ते १२ महिने, पदविका साधारण १–३ वर्षे; प्रत्यक्ष कालावधी संस्थेनुसार तपासा.</p><details class="course"><summary>नर्सिंग व आरोग्य सेवा</summary><p>बारावी व आवश्यक विषय; मान्यताप्राप्त संस्था व व्यावसायिक नोंदणी आवश्यक.</p><ul><li>ANM (२ वर्षे)</li><li>GNM (३ वर्षे)</li><li>B.Sc. Nursing (४ वर्षे)</li><li>Medical Laboratory Technology</li><li>Radiology &amp; Imaging</li><li>Operation Theatre Technology</li><li>Dialysis Technology</li><li>Optometry</li><li>D.Pharmacy (२ वर्षे)</li><li>Dental Technician</li><li>General Duty Assistant</li></ul></details><details class="course"><summary>फोटोग्राफी व डिजिटल मीडिया</summary><p>दहावी/बारावीनंतर संस्थेनुसार प्रमाणपत्र किंवा पदविका.</p><ul><li>Photography</li><li>Videography</li><li>Video Editing</li><li>Graphic Design</li><li>Animation</li><li>Digital Marketing</li><li>Web Designing</li><li>DTP</li><li>Audio Editing</li><li>Product Photography</li></ul></details><details class="course"><summary>कृषी व कृषिपूरक व्यवसाय</summary><p>कृषी विज्ञान केंद्र व मान्यताप्राप्त प्रशिक्षण संस्थांकडे पात्रता तपासा.</p><ul><li>कृषी पदविका</li><li>दुग्धव्यवसाय</li><li>मधमाशीपालन</li><li>मशरूम उत्पादन</li><li>रोपवाटिका</li><li>फूलशेती</li><li>अन्नप्रक्रिया</li><li>सेंद्रिय शेती</li><li>गांडूळ खत</li><li>कृषी विपणन</li><li>रेशीम उद्योग</li></ul></details><details class="course"><summary>वस्त्रनिर्मिती, कला व सेवा</summary><p>दहावी/बारावी; अभ्यासक्रमानुसार पात्रता.</p><ul><li>Fashion Designing</li><li>Tailoring</li><li>Textile Designing</li><li>Beauty &amp; Wellness</li><li>Interior Designing</li><li>Jewellery Designing</li><li>Handicraft</li><li>Embroidery</li><li>Event Management</li></ul></details><details class="course"><summary>तांत्रिक प्रशिक्षण</summary><p>ITI किंवा मान्यताप्राप्त संस्थेत प्रशिक्षकांच्या देखरेखीखाली प्रशिक्षण.</p><ul><li>रेफ्रिजरेशन व वातानुकूलन</li><li>मोबाइल व संगणक दुरुस्ती</li><li>इलेक्ट्रॉनिक्स देखभाल</li><li>सौर ऊर्जा तंत्रज्ञान</li><li>इलेक्ट्रिक वाहन सेवा</li><li>CCTV तंत्रज्ञान</li><li>ऑटोमोबाईल सर्व्हिसिंग</li><li>प्लंबिंग</li><li>CAD व 3D डिझाइन</li><li>फर्निचर डिझाइन</li></ul></details><details class="course"><summary>खाद्यपदार्थ व आतिथ्य</summary><p>पात्रता संस्थेनुसार; खाद्य व्यवसायासाठी लागू परवाने आवश्यक.</p><ul><li>Bakery</li><li>Food Processing</li><li>Catering</li><li>Hotel Management</li><li>Nutrition &amp; Dietetics</li><li>Food Packaging</li><li>Travel &amp; Tourism</li><li>Hospitality</li></ul></details><details class="course"><summary>संगणक व कार्यालयीन सेवा</summary><p>दहावी/बारावी; प्रगत अभ्यासक्रमासाठी अतिरिक्त पात्रता लागू शकते.</p><ul><li>MS-CIT</li><li>Advanced Excel</li><li>Tally &amp; Accounting</li><li>GST Accounting</li><li>Office Management</li><li>Data Entry</li><li>Programming</li><li>Cyber Security</li><li>Artificial Intelligence</li><li>E-Commerce</li><li>Banking &amp; Insurance</li></ul></details><details class="course"><summary>इतर व्यवसायाभिमुख अभ्यासक्रम</summary><p>अध्यापन व व्यावसायिक सेवांसाठी आवश्यक मान्यता आणि पात्रता तपासा.</p><ul><li>Early Childhood Education</li><li>Montessori Training</li><li>Library Science</li><li>Physical Education</li><li>Yoga Instructor</li><li>Foreign Languages</li><li>Travel Ticketing</li><li>Logistics</li><li>Printing Technology</li><li>Packaging Technology</li><li>Surveying</li><li>Insurance Services</li></ul></details><details class="course"><summary>स्वयंरोजगारासाठी अंदाजित भांडवल</summary><p>प्रौढ उद्योजकांसाठी लघु व्यवसायाचे प्राथमिक नियोजन अंदाज; बाजारभाव पडताळलेले नाहीत. जागा, भाडे, प्रशिक्षण, परवाने व चालू खर्च स्वतंत्र.</p><dl><dt>शिवणकाम</dt><dd>₹१५,०००–५०,०००</dd><dt>फोटोग्राफी</dt><dd>₹५०,०००–२ लाख</dd><dt>व्हिडिओ एडिटिंग</dt><dd>₹४०,०००–१ लाख</dd><dt>ग्राफिक डिझाइन</dt><dd>₹३०,०००–७५,०००</dd><dt>डिजिटल मार्केटिंग</dt><dd>₹१५,०००–५०,०००</dd><dt>ऑनलाइन सेवा केंद्र</dt><dd>₹५०,०००–१.५ लाख</dd><dt>मोबाइल दुरुस्ती</dt><dd>₹२५,०००–७५,०००</dd><dt>लेखा सेवा</dt><dd>₹३०,०००–७५,०००</dd><dt>सौंदर्य सेवा</dt><dd>₹३०,०००–१.५ लाख</dd><dt>मशरूम</dt><dd>₹२०,०००–७५,०००</dd><dt>रोपवाटिका</dt><dd>₹२५,०००–१ लाख</dd><dt>गांडूळ खत</dt><dd>₹१५,०००–५०,०००</dd><dt>पापड मसाले लोणचे</dt><dd>₹१५,०००–७५,०००</dd><dt>बेकरी</dt><dd>₹५०,०००–२ लाख</dd><dt>केटरिंग</dt><dd>₹३०,०००–१ लाख</dd><dt>प्रिंटिंग DTP</dt><dd>₹५०,०००–२ लाख</dd><dt>हस्तकला</dt><dd>₹१०,०००–५०,०००</dd><dt>वेब डिझाइन</dt><dd>₹३०,०००–७५,०००</dd></dl></details><details class="course"><summary>सांगली, सातारा व कोल्हापूर – प्रशिक्षण संस्था शोधा</summary><p>खालील अधिकृत निर्देशिकेत संबंधित जिल्हा, तालुका व अभ्यासक्रम निवडा. स्वतंत्र जिल्हानिहाय यादी पडताळणीनंतर प्रसिद्ध केली जाईल.</p><ul><li><a href="https://www.dvet.gov.in/en/search-institutes/" rel="noopener noreferrer" target="_blank">DVET – संस्था शोध ↗</a></li><li><a href="https://www.dvet.gov.in/mr/institute-directory/" rel="noopener noreferrer" target="_blank">DVET – संपर्क निर्देशिका ↗</a></li><li><a href="https://dte.maharashtra.gov.in/dte-search-institute-e/" rel="noopener noreferrer" target="_blank">DTE – पदविका संस्था शोध ↗</a></li><li><a href="https://kaushalya.mahaswayam.gov.in/assets/img/DistrictSkill.pdf" rel="noopener noreferrer" target="_blank">महास्वयम् – जिल्हा कार्यालय संपर्क ↗</a></li></ul></details><details class="course"><summary>अधिकृत प्रशिक्षण व मान्यता संकेतस्थळे</summary><ul><li><a href="https://kaushalya.mahaswayam.gov.in/" rel="noopener noreferrer" target="_blank">महास्वयम् ↗</a></li><li><a href="https://www.skillindiadigital.gov.in/" rel="noopener noreferrer" target="_blank">Skill India ↗</a></li><li><a href="https://jss.gov.in/" rel="noopener noreferrer" target="_blank">जन शिक्षण संस्थान ↗</a></li><li><a href="https://indiannursingcouncil.org/" rel="noopener noreferrer" target="_blank">Indian Nursing Council ↗</a></li><li><a href="https://kvk.icar.gov.in/" rel="noopener noreferrer" target="_blank">कृषी विज्ञान केंद्र ↗</a></li><li><a href="https://www.mkcl.org/" rel="noopener noreferrer" target="_blank">MKCL ↗</a></li><li><a href="https://mced.co.in/" rel="noopener noreferrer" target="_blank">MCED ↗</a></li><li><a href="https://swayam.gov.in/" rel="noopener noreferrer" target="_blank">SWAYAM ↗</a></li></ul></details><details class="course"><summary>शासकीय योजना व आर्थिक सहाय्य</summary><p>कर्ज व अनुदानासाठी वय, पात्रता आणि चालू अटी तपासाव्यात. अल्पवयीन विद्यार्थ्यांनी पालकांसह मार्गदर्शन घ्यावे.</p><ul><li><a href="https://www.kviconline.gov.in/" rel="noopener noreferrer" target="_blank">PMEGP ↗</a></li><li><a href="https://maha-cmegp.gov.in/" rel="noopener noreferrer" target="_blank">CMEGP ↗</a></li><li><a href="https://www.mudra.org.in/" rel="noopener noreferrer" target="_blank">MUDRA ↗</a></li><li><a href="https://www.umed.in/" rel="noopener noreferrer" target="_blank">उमेद ↗</a></li><li><a href="https://msme.gov.in/" rel="noopener noreferrer" target="_blank">MSME ↗</a></li><li><a href="https://udyamregistration.gov.in/" rel="noopener noreferrer" target="_blank">उद्यम नोंदणी ↗</a></li><li><a href="https://mahadbt.maharashtra.gov.in/" rel="noopener noreferrer" target="_blank">MahaDBT ↗</a></li><li><a href="https://scholarships.gov.in/" rel="noopener noreferrer" target="_blank">राष्ट्रीय शिष्यवृत्ती ↗</a></li></ul></details><p>प्रवेश, मान्यता, शुल्क, संपर्क व उपलब्धता अधिकृत संस्थेकडून तपासावी. बाह्य लिंक स्वतंत्र संकेतस्थळांच्या आहेत. अप्रमाणित स्थानिक संपर्क दिलेले नाहीत.</p></section><section><h2>करिअर समुपदेशन</h2><p>वाचनालयातील मार्गदर्शन कार्यक्रमांचे वेळापत्रक निश्चित झाल्यानंतर प्रसिद्ध केले जाईल.</p></section><section><h2>महत्त्वाची सूचना</h2><p>ही प्राथमिक माहिती आहे. २०२७–२८ चे प्रवेश दिनांक, शुल्क, कटऑफ, संस्थानिहाय सुविधा व शिष्यवृत्तीच्या अटी अद्याप पडताळलेल्या नाहीत. बाह्य संकेतस्थळांवरील अधिकृत माहिती अंतिम मानावी. कोणत्याही प्रवेशाची किंवा रोजगाराची हमी नाही. या पृष्ठावर वैयक्तिक माहिती मागितली जात नाही.</p></section></div></li>
+<li id="career-hub" class="hub-panel" hidden><div id="career-guide">
+<p>दहावी व बारावीनंतर योग्य अभ्यासक्रम निवडण्यासाठी प्राथमिक मार्गदर्शक. सर्व विद्यार्थ्यांसाठी खुली माहिती.</p><label for="career-q">अभ्यासक्रम शोधा</label><input id="career-q" placeholder="उदा. Computer, Nursing, कला"/><p aria-live="polite" id="career-status"></p>
+<div class="subtab-grid">
+<details class="course"><summary>दहावीनंतर काय?</summary><dl><dt>अकरावी विज्ञान</dt><dd>गणित / जीवशास्त्र; पुढे अभियांत्रिकी, आरोग्य, संशोधन</dd><dt>अकरावी वाणिज्य</dt><dd>लेखा, वित्त, व्यवस्थापन</dd><dt>अकरावी कला</dt><dd>भाषा, समाजशास्त्र, विधी, प्रशासन</dd><dt>पदविका (Polytechnic)</dt><dd>साधारण ३ वर्षे; पुढे रोजगार किंवा पात्रतेनुसार पदवीच्या द्वितीय वर्षात प्रवेश</dd><dt>ITI</dt><dd>व्यवसायानुसार १–२ वर्षे; पात्रता ट्रेडनुसार</dd></dl></details>
+<details class="course"><summary>शासकीय तंत्रनिकेतन</summary><dl><dt>Civil</dt><dd>संस्थेच्या अधिकृत अभ्यासक्रम यादीत उपलब्धता तपासा</dd><dt>Mechanical</dt><dd>संस्थेच्या अधिकृत अभ्यासक्रम यादीत उपलब्धता तपासा</dd><dt>Electrical</dt><dd>संस्थेच्या अधिकृत अभ्यासक्रम यादीत उपलब्धता तपासा</dd><dt>Computer</dt><dd>संस्थेच्या अधिकृत अभ्यासक्रम यादीत उपलब्धता तपासा</dd><dt>Information Technology</dt><dd>संस्थेच्या अधिकृत अभ्यासक्रम यादीत उपलब्धता तपासा</dd><dt>Electronics &amp; Telecommunication</dt><dd>संस्थेच्या अधिकृत अभ्यासक्रम यादीत उपलब्धता तपासा</dd><dt>Mechatronics</dt><dd>संस्थेच्या अधिकृत अभ्यासक्रम यादीत उपलब्धता तपासा</dd><dt>Instrumentation</dt><dd>संस्थेच्या अधिकृत अभ्यासक्रम यादीत उपलब्धता तपासा</dd><dt>Automobile</dt><dd>संस्थेच्या अधिकृत अभ्यासक्रम यादीत उपलब्धता तपासा</dd><dt>Food Technology</dt><dd>संस्थेच्या अधिकृत अभ्यासक्रम यादीत उपलब्धता तपासा</dd><dt>Architecture Assistantship</dt><dd>संस्थेच्या अधिकृत अभ्यासक्रम यादीत उपलब्धता तपासा</dd><dt>AI &amp; Machine Learning</dt><dd>संस्थेच्या अधिकृत अभ्यासक्रम यादीत उपलब्धता तपासा</dd></dl><h2>प्रवेश, शुल्क व सुविधा</h2><p>प्रथम वर्षासाठी सामान्यतः SSC मध्ये किमान ३५% गुण व CAP प्रक्रिया लागू असते. प्रत्यक्ष कटऑफ वेगळा असतो. शुल्काचा पूर्वीचा संदर्भ अंदाज ₹७,५५० वार्षिक आहे; चालू वर्षाचे अधिकृत शुल्क अद्याप स्वतंत्रपणे पडताळलेले नाही. वसतिगृह, भोजन, प्रवास व अनामत स्वतंत्र असू शकतात.</p><p>संस्था: <a href="https://www.gpk.ac.in/">शासकीय तंत्रनिकेतन कराड</a> · <a href="https://gpmiraj.ac.in/">शासकीय तंत्रनिकेतन मिरज</a>. कोल्हापूरसह इतर संस्थांची यादी DTE वर तपासा.</p><p>प्रवेशापूर्वी शाखा, जागा, कटऑफ, प्रयोगशाळा, ग्रंथालय, वसतिगृह, शुल्क व प्लेसमेंटची माहिती तपासा.</p></details>
+<details class="course"><summary>बारावी विज्ञान – PCM</summary><dl><dt>BE/BTech</dt><dd>४ वर्षे; JEE / MHT-CET</dd><dt>B.Arch</dt><dd>५ वर्षे; लागू अभिक्षमता परीक्षा</dd><dt>B.Sc. / BCA</dt><dd>३–४ वर्षे; पात्रतेनुसार</dd><dt>B.Pharm</dt><dd>४ वर्षे; लागू प्रवेश प्रक्रिया</dd><dt>B.Design</dt><dd>४ वर्षे; संस्थेनुसार</dd><dt>B.Stat / B.Math</dt><dd>संस्थेनुसार</dd><dt>थेट द्वितीय वर्ष पदविका</dt><dd>विषय व पात्रतेनुसार</dd></dl></details>
+<details class="course"><summary>बारावी विज्ञान – PCB</summary><dl><dt>MBBS / BDS / BAMS / BHMS</dt><dd>NEET-UG; अभ्यासक्रमानुसार कालावधी</dd><dt>B.Sc. Nursing</dt><dd>४ वर्षे; लागू प्रवेश परीक्षा</dd><dt>B.Pharm / D.Pharm</dt><dd>४ / २ वर्षे</dd><dt>BPT / Allied Health</dt><dd>मान्यताप्राप्त संस्थेचे नियम तपासा</dd><dt>B.Sc. Agriculture</dt><dd>४ वर्षे</dd><dt>BVSc &amp; AH</dt><dd>साधारण ५.५ वर्षे</dd></dl></details>
+<details class="course"><summary>बारावी वाणिज्य</summary><dl><dt>B.Com / BBA / BMS</dt><dd>३–४ वर्षे</dd><dt>CA / CS / CMA</dt><dd>व्यावसायिक परीक्षांचे टप्पे</dd><dt>BCA</dt><dd>विषय पात्रतेनुसार</dd><dt>B.Com LL.B.</dt><dd>५ वर्षे; लागू प्रवेश परीक्षा</dd><dt>Banking / Accounting</dt><dd>संस्थेनुसार</dd></dl></details>
+<details class="course"><summary>बारावी कला</summary><dl><dt>BA / BSW</dt><dd>३–४ वर्षे</dd><dt>BA LL.B.</dt><dd>५ वर्षे</dd><dt>Journalism / Psychology / Economics</dt><dd>३–४ वर्षे</dd><dt>BFA</dt><dd>साधारण ४ वर्षे</dd><dt>D.El.Ed.</dt><dd>२ वर्षे; लागू पात्रता</dd><dt>Integrated Teacher Education</dt><dd>४ वर्षे; लागू प्रवेश नियम</dd></dl></details>
+<details class="course"><summary>कौशल्य व रोजगाराभिमुख अभ्यासक्रम</summary><dl><dt>ITI ट्रेड</dt><dd>Electrician, Fitter, COPA, Draughtsman, Electronics Mechanic; पात्रता ट्रेडनुसार</dd><dt>डिजिटल कौशल्ये</dt><dd>Web development, graphic design, accounting, data analytics</dd><dt>इतर पदविका</dt><dd>Hotel management, logistics, food processing, medical laboratory technology; पात्रता व मान्यता तपासा</dd><dt>Apprenticeship</dt><dd>प्रशिक्षण व अनुभव; जाहिरातीनुसार पात्रता</dd></dl></details>
+<details class="course"><summary>विद्यार्थिनींसाठी विशेष संधी</summary><dl><dt>सर्व शाखा खुल्या</dt><dd>अभियांत्रिकी, AI, कृषी, वित्त, विधी, संशोधन व उद्योजकता यांसह सर्व पर्याय विचारात घ्या.</dd><dt>शिक्षण शुल्क प्रतिपूर्ती</dt><dd>पात्र विद्यार्थिनींसाठी महाराष्ट्र शासनाच्या योजनांमध्ये १००% शिक्षण व परीक्षा शुल्क प्रतिपूर्ती शक्य; उत्पन्न, प्रवेश व इतर अटी तपासा.</dd><dt>AICTE Pragati</dt><dd>पात्र तांत्रिक शिक्षण घेणाऱ्या विद्यार्थिनींसाठी शिष्यवृत्ती; चालू जाहिरात तपासा.</dd><dt>वसतिगृह व प्रवास</dt><dd>सुरक्षित निवास, उपलब्ध जागा, शुल्क व वाहतूक संस्थेकडून तपासा.</dd><dt>उद्योजकता प्रशिक्षण</dt><dd>उपलब्ध प्रशिक्षण, पात्रता आणि अर्जाची माहिती अधिकृत पोर्टलवर तपासा.</dd></dl></details>
+</div>
+<section><h2>अधिकृत माहिती व अर्ज</h2><div class="links"><a href="https://dte.maharashtra.gov.in/" rel="noopener noreferrer" target="_blank">DTE महाराष्ट्र ↗</a><a href="https://msbte.org.in/" rel="noopener noreferrer" target="_blank">MSBTE ↗</a><a href="https://www.dvet.gov.in/" rel="noopener noreferrer" target="_blank">ITI – DVET ↗</a><a href="https://cetcell.mahacet.org/" rel="noopener noreferrer" target="_blank">CET Cell ↗</a><a href="https://nta.ac.in/" rel="noopener noreferrer" target="_blank">NTA ↗</a><a href="https://mahadbt.maharashtra.gov.in/" rel="noopener noreferrer" target="_blank">MahaDBT ↗</a><a href="https://scholarships.gov.in/" rel="noopener noreferrer" target="_blank">राष्ट्रीय शिष्यवृत्ती ↗</a><a href="https://www.aicte-india.org/" rel="noopener noreferrer" target="_blank">AICTE ↗</a><a href="https://www.icai.org/" rel="noopener noreferrer" target="_blank">ICAI ↗</a><a href="https://www.icsi.edu/" rel="noopener noreferrer" target="_blank">ICSI ↗</a><a href="https://icmai.in/" rel="noopener noreferrer" target="_blank">ICMAI ↗</a><a href="https://www.apprenticeshipindia.gov.in/" rel="noopener noreferrer" target="_blank">Apprenticeship India ↗</a><a href="https://swayam.gov.in/" rel="noopener noreferrer" target="_blank">SWAYAM ↗</a><a href="https://www.ncs.gov.in/" rel="noopener noreferrer" target="_blank">National Career Service ↗</a></div></section><section id="vocational-guide"><h2>व्यवसायाभिमुख शिक्षण व स्वयंरोजगार</h2><p>खालील अभ्यासक्रम संभाव्य पर्याय आहेत; स्थानिक प्रवेश उपलब्धतेची हमी नाही. अल्पमुदतीचे प्रशिक्षण काही आठवडे ते १२ महिने, पदविका साधारण १–३ वर्षे; प्रत्यक्ष कालावधी संस्थेनुसार तपासा.</p>
+<div class="subtab-grid">
+<details class="course"><summary>नर्सिंग व आरोग्य सेवा</summary><p>बारावी व आवश्यक विषय; मान्यताप्राप्त संस्था व व्यावसायिक नोंदणी आवश्यक.</p><ul><li>ANM (२ वर्षे)</li><li>GNM (३ वर्षे)</li><li>B.Sc. Nursing (४ वर्षे)</li><li>Medical Laboratory Technology</li><li>Radiology &amp; Imaging</li><li>Operation Theatre Technology</li><li>Dialysis Technology</li><li>Optometry</li><li>D.Pharmacy (२ वर्षे)</li><li>Dental Technician</li><li>General Duty Assistant</li></ul></details>
+<details class="course"><summary>फोटोग्राफी व डिजिटल मीडिया</summary><p>दहावी/बारावीनंतर संस्थेनुसार प्रमाणपत्र किंवा पदविका.</p><ul><li>Photography</li><li>Videography</li><li>Video Editing</li><li>Graphic Design</li><li>Animation</li><li>Digital Marketing</li><li>Web Designing</li><li>DTP</li><li>Audio Editing</li><li>Product Photography</li></ul></details>
+<details class="course"><summary>कृषी व कृषिपूरक व्यवसाय</summary><p>कृषी विज्ञान केंद्र व मान्यताप्राप्त प्रशिक्षण संस्थांकडे पात्रता तपासा.</p><ul><li>कृषी पदविका</li><li>दुग्धव्यवसाय</li><li>मधमाशीपालन</li><li>मशरूम उत्पादन</li><li>रोपवाटिका</li><li>फूलशेती</li><li>अन्नप्रक्रिया</li><li>सेंद्रिय शेती</li><li>गांडूळ खत</li><li>कृषी विपणन</li><li>रेशीम उद्योग</li></ul></details>
+<details class="course"><summary>वस्त्रनिर्मिती, कला व सेवा</summary><p>दहावी/बारावी; अभ्यासक्रमानुसार पात्रता.</p><ul><li>Fashion Designing</li><li>Tailoring</li><li>Textile Designing</li><li>Beauty &amp; Wellness</li><li>Interior Designing</li><li>Jewellery Designing</li><li>Handicraft</li><li>Embroidery</li><li>Event Management</li></ul></details>
+<details class="course"><summary>तांत्रिक प्रशिक्षण</summary><p>ITI किंवा मान्यताप्राप्त संस्थेत प्रशिक्षकांच्या देखरेखीखाली प्रशिक्षण.</p><ul><li>रेफ्रिजरेशन व वातानुकूलन</li><li>मोबाइल व संगणक दुरुस्ती</li><li>इलेक्ट्रॉनिक्स देखभाल</li><li>सौर ऊर्जा तंत्रज्ञान</li><li>इलेक्ट्रिक वाहन सेवा</li><li>CCTV तंत्रज्ञान</li><li>ऑटोमोबाईल सर्व्हिसिंग</li><li>प्लंबिंग</li><li>CAD व 3D डिझाइन</li><li>फर्निचर डिझाइन</li></ul></details>
+<details class="course"><summary>खाद्यपदार्थ व आतिथ्य</summary><p>पात्रता संस्थेनुसार; खाद्य व्यवसायासाठी लागू परवाने आवश्यक.</p><ul><li>Bakery</li><li>Food Processing</li><li>Catering</li><li>Hotel Management</li><li>Nutrition &amp; Dietetics</li><li>Food Packaging</li><li>Travel &amp; Tourism</li><li>Hospitality</li></ul></details>
+<details class="course"><summary>संगणक व कार्यालयीन सेवा</summary><p>दहावी/बारावी; प्रगत अभ्यासक्रमासाठी अतिरिक्त पात्रता लागू शकते.</p><ul><li>MS-CIT</li><li>Advanced Excel</li><li>Tally &amp; Accounting</li><li>GST Accounting</li><li>Office Management</li><li>Data Entry</li><li>Programming</li><li>Cyber Security</li><li>Artificial Intelligence</li><li>E-Commerce</li><li>Banking &amp; Insurance</li></ul></details>
+<details class="course"><summary>इतर व्यवसायाभिमुख अभ्यासक्रम</summary><p>अध्यापन व व्यावसायिक सेवांसाठी आवश्यक मान्यता आणि पात्रता तपासा.</p><ul><li>Early Childhood Education</li><li>Montessori Training</li><li>Library Science</li><li>Physical Education</li><li>Yoga Instructor</li><li>Foreign Languages</li><li>Travel Ticketing</li><li>Logistics</li><li>Printing Technology</li><li>Packaging Technology</li><li>Surveying</li><li>Insurance Services</li></ul></details>
+<details class="course"><summary>स्वयंरोजगारासाठी अंदाजित भांडवल</summary><p>प्रौढ उद्योजकांसाठी लघु व्यवसायाचे प्राथमिक नियोजन अंदाज; बाजारभाव पडताळलेले नाहीत. जागा, भाडे, प्रशिक्षण, परवाने व चालू खर्च स्वतंत्र.</p><dl><dt>शिवणकाम</dt><dd>₹१५,०००–५०,०००</dd><dt>फोटोग्राफी</dt><dd>₹५०,०००–२ लाख</dd><dt>व्हिडिओ एडिटिंग</dt><dd>₹४०,०००–१ लाख</dd><dt>ग्राफिक डिझाइन</dt><dd>₹३०,०००–७५,०००</dd><dt>डिजिटल मार्केटिंग</dt><dd>₹१५,०००–५०,०००</dd><dt>ऑनलाइन सेवा केंद्र</dt><dd>₹५०,०००–१.५ लाख</dd><dt>मोबाइल दुरुस्ती</dt><dd>₹२५,०००–७५,०००</dd><dt>लेखा सेवा</dt><dd>₹३०,०००–७५,०००</dd><dt>सौंदर्य सेवा</dt><dd>₹३०,०००–१.५ लाख</dd><dt>मशरूम</dt><dd>₹२०,०००–७५,०००</dd><dt>रोपवाटिका</dt><dd>₹२५,०००–१ लाख</dd><dt>गांडूळ खत</dt><dd>₹१५,०००–५०,०००</dd><dt>पापड मसाले लोणचे</dt><dd>₹१५,०००–७५,०००</dd><dt>बेकरी</dt><dd>₹५०,०००–२ लाख</dd><dt>केटरिंग</dt><dd>₹३०,०००–१ लाख</dd><dt>प्रिंटिंग DTP</dt><dd>₹५०,०००–२ लाख</dd><dt>हस्तकला</dt><dd>₹१०,०००–५०,०००</dd><dt>वेब डिझाइन</dt><dd>₹३०,०००–७५,०००</dd></dl></details>
+<details class="course"><summary>सांगली, सातारा व कोल्हापूर – प्रशिक्षण संस्था शोधा</summary><p>खालील अधिकृत निर्देशिकेत संबंधित जिल्हा, तालुका व अभ्यासक्रम निवडा. स्वतंत्र जिल्हानिहाय यादी पडताळणीनंतर प्रसिद्ध केली जाईल.</p><ul><li><a href="https://www.dvet.gov.in/en/search-institutes/" rel="noopener noreferrer" target="_blank">DVET – संस्था शोध ↗</a></li><li><a href="https://www.dvet.gov.in/mr/institute-directory/" rel="noopener noreferrer" target="_blank">DVET – संपर्क निर्देशिका ↗</a></li><li><a href="https://dte.maharashtra.gov.in/dte-search-institute-e/" rel="noopener noreferrer" target="_blank">DTE – पदविका संस्था शोध ↗</a></li><li><a href="https://kaushalya.mahaswayam.gov.in/assets/img/DistrictSkill.pdf" rel="noopener noreferrer" target="_blank">महास्वयम् – जिल्हा कार्यालय संपर्क ↗</a></li></ul></details>
+<details class="course"><summary>अधिकृत प्रशिक्षण व मान्यता संकेतस्थळे</summary><ul><li><a href="https://kaushalya.mahaswayam.gov.in/" rel="noopener noreferrer" target="_blank">महास्वयम् ↗</a></li><li><a href="https://www.skillindiadigital.gov.in/" rel="noopener noreferrer" target="_blank">Skill India ↗</a></li><li><a href="https://jss.gov.in/" rel="noopener noreferrer" target="_blank">जन शिक्षण संस्थान ↗</a></li><li><a href="https://indiannursingcouncil.org/" rel="noopener noreferrer" target="_blank">Indian Nursing Council ↗</a></li><li><a href="https://kvk.icar.gov.in/" rel="noopener noreferrer" target="_blank">कृषी विज्ञान केंद्र ↗</a></li><li><a href="https://www.mkcl.org/" rel="noopener noreferrer" target="_blank">MKCL ↗</a></li><li><a href="https://mced.co.in/" rel="noopener noreferrer" target="_blank">MCED ↗</a></li><li><a href="https://swayam.gov.in/" rel="noopener noreferrer" target="_blank">SWAYAM ↗</a></li></ul></details>
+<details class="course"><summary>शासकीय योजना व आर्थिक सहाय्य</summary><p>कर्ज व अनुदानासाठी वय, पात्रता आणि चालू अटी तपासाव्यात. अल्पवयीन विद्यार्थ्यांनी पालकांसह मार्गदर्शन घ्यावे.</p><ul><li><a href="https://www.kviconline.gov.in/" rel="noopener noreferrer" target="_blank">PMEGP ↗</a></li><li><a href="https://maha-cmegp.gov.in/" rel="noopener noreferrer" target="_blank">CMEGP ↗</a></li><li><a href="https://www.mudra.org.in/" rel="noopener noreferrer" target="_blank">MUDRA ↗</a></li><li><a href="https://www.umed.in/" rel="noopener noreferrer" target="_blank">उमेद ↗</a></li><li><a href="https://msme.gov.in/" rel="noopener noreferrer" target="_blank">MSME ↗</a></li><li><a href="https://udyamregistration.gov.in/" rel="noopener noreferrer" target="_blank">उद्यम नोंदणी ↗</a></li><li><a href="https://mahadbt.maharashtra.gov.in/" rel="noopener noreferrer" target="_blank">MahaDBT ↗</a></li><li><a href="https://scholarships.gov.in/" rel="noopener noreferrer" target="_blank">राष्ट्रीय शिष्यवृत्ती ↗</a></li></ul></details>
+</div>
+<p>प्रवेश, मान्यता, शुल्क, संपर्क व उपलब्धता अधिकृत संस्थेकडून तपासावी. बाह्य लिंक स्वतंत्र संकेतस्थळांच्या आहेत. अप्रमाणित स्थानिक संपर्क दिलेले नाहीत.</p></section><section><h2>करिअर समुपदेशन</h2><p>वाचनालयातील मार्गदर्शन कार्यक्रमांचे वेळापत्रक निश्चित झाल्यानंतर प्रसिद्ध केले जाईल.</p></section><section><h2>महत्त्वाची सूचना</h2><p>ही प्राथमिक माहिती आहे. २०२७–२८ चे प्रवेश दिनांक, शुल्क, कटऑफ, संस्थानिहाय सुविधा व शिष्यवृत्तीच्या अटी अद्याप पडताळलेल्या नाहीत. बाह्य संकेतस्थळांवरील अधिकृत माहिती अंतिम मानावी. कोणत्याही प्रवेशाची किंवा रोजगाराची हमी नाही. या पृष्ठावर वैयक्तिक माहिती मागितली जात नाही.</p></section></div></li>
 <li style="--tint:#A14129"><a class="radio-nav" href="#listen-news" style="background:#f5d477;color:#17324d;font-weight:800;border-radius:8px"><span class="tile-icon" aria-hidden="true">📻</span><span class="tile-label">बातम्या ऐका</span></a></li>
 <li style="--tint:#17634D"><button class="hub-toggle" type="button" aria-expanded="false" aria-controls="student-hub">🗣️ इंग्रजी बोलणे शिका</button></li>
-<li id="student-hub" class="hub-panel" hidden><div class="practice-options"><details><summary>🗣️ इंग्रजी बोलण्याचा सराव (ब्रिटिश कौन्सिल)</summary><section id="english-speaking" lang="mr" aria-label="इंग्रजी सराव">
+<li id="student-hub" class="hub-panel" hidden><div class="practice-options subtab-grid"><details><summary>🗣️ इंग्रजी बोलण्याचा सराव (ब्रिटिश कौन्सिल)</summary><section id="english-speaking" class="subtab-grid" lang="mr" aria-label="इंग्रजी सराव">
 <details name="english-practice" open><summary>लहान मुलांसाठी · गोष्टी ऐका आणि उच्चार शिका</summary><p>इंग्रजी गोष्ट ऐका. त्यातील तीन शब्द निवडा आणि मोठ्याने म्हणा.</p><a class="btn" href="https://learnenglishkids.britishcouncil.org/speak-spell/speak" target="_blank" rel="noopener noreferrer">British Council LearnEnglish Kids · उच्चारांचा सराव ↗</a></details>
 <details name="english-practice"><summary>किशोरवयीन विद्यार्थ्यांसाठी · संभाषणाचा सराव</summary><p>आपल्या पातळीचा संवाद ऐका. मित्रासोबत भूमिका बदलून तो इंग्रजीत बोला.</p><a class="btn" href="https://learnenglishteens.britishcouncil.org/skills/speaking" target="_blank" rel="noopener noreferrer">British Council LearnEnglish Teens · संभाषणाचा सराव ↗</a></details></section></details><details class="voice"><summary>🎤 आपला आवाज ध्वनिमुद्रित करा व ऐका</summary><section id="speak-express-external" style="background:#176747;color:#fff;padding:18px;border-radius:12px;margin:16px 0;line-height:1.6;text-align:center"><p style="color:#fff">वक्तृत्व, कथाकथन, कवितावाचन, अभिवाचन व भाषा विकासासाठी मोफत सराव. एक ते दोन मिनिटे बोलण्याचा सराव करा.</p><div style="background:#fff;color:#17324b;padding:14px;border-radius:8px;text-align:left"><strong>महत्त्वाची सूचना</strong><p>ही बाह्य संकेतस्थळाची लिंक आहे. ही सुविधा केवळ विद्यार्थ्यांच्या शैक्षणिक सरावासाठी आहे. स्वतःची किंवा इतरांची वैयक्तिक माहिती (नाव, पत्ता, दूरध्वनी क्रमांक, शाळेची माहिती इ.) ध्वनिमुद्रित करू नये. ध्वनिमुद्रण जतन (Save), डाउनलोड, अपलोड किंवा शेअर करू नये. सराव संपल्यावर ध्वनिमुद्रण हटवावे किंवा पृष्ठ बंद करावे. बाह्य संकेतस्थळ वाचनालयाच्या नियंत्रणाखाली नाही. विद्यार्थ्यांनी पालक किंवा शिक्षकांच्या मार्गदर्शनाखाली वापर करावा.</p></div><a href="https://openmediatoolkit.com/voice-recorder" target="_blank" rel="noopener noreferrer" style="display:block;background:#fff;color:#176747;font-weight:800;font-size:24px;padding:12px;margin-top:12px;border-radius:8px;text-decoration:none">ध्वनिमुद्रणाचा सराव करा / Start practice ↗</a></section></details><details><summary>📖 आमच्यासोबत मोठ्याने वाचा</summary><p><a class="btn" href="https://readalong.google.com/" target="_blank" rel="noopener noreferrer">Google Read Along उघडा ↗</a></p></details>
 <details><summary>इंग्रजीत बोला</summary><p>प्रश्न ऐका, इंग्रजीत उत्तर द्या आणि बोलण्याचा सराव करा.</p><a class="btn" href="https://speakandimprove.com/" target="_blank" rel="noopener noreferrer">Cambridge Speak &amp; Improve ↗</a></details>
 <details><summary>भाषिक (Bhashik)</summary><a class="btn" href="https://www.bhashik.com/register" target="_blank" rel="noopener noreferrer">भाषिक — बाह्य संकेतस्थळावर नोंदणी करा</a></details>
 <details><summary>इंग्रजीचा ऐकण्याचा सराव</summary><a class="btn" href="https://learningenglish.voanews.com/p/6765.html" target="_blank" rel="noopener noreferrer">VOA Learning English ↗</a></details>
 </div><p><a href="students.html">विद्यार्थी विभागाचे पान उघडा ↗</a></p></li>
+<li style="--tint:#783552"><button class="hub-toggle" type="button" aria-expanded="false" aria-controls="anchoring-hub">सूत्रसंचालन शिका</button></li>
 <li style="--tint:#536220"><button class="hub-toggle" type="button" aria-expanded="false" aria-controls="jobs-hub">💼 नोकरी व रोजगार संधी</button></li>
+<li id="anchoring-hub" class="hub-panel" hidden><div id="anchoring-guide">
+<p>शालेय कार्यक्रमाची सुरुवात, पाहुण्यांची ओळख आणि समारोप कसा करावा, हे उदाहरणांसह शिका. इयत्ता ११ वीच्या <em>युवकभारती</em>वर आधारित व्हिडिओ.</p>
+<a class="btn" href="https://youtu.be/cEcaRedZYgs?si=e7cFLSD9ry5EO-Oh" target="_blank" rel="noopener noreferrer">YouTube वर व्हिडिओ पाहा ↗</a>
+</div></li>
+<li id="jobs-hub" class="hub-panel" hidden><div><p>अधिकृत रोजगार व पदभरती संकेतस्थळे:</p><div class="subtab-grid"><a href="https://mpsc.gov.in/" target="_blank" rel="noopener noreferrer">महाराष्ट्र लोकसेवा आयोग (MPSC)<small>राज्य सेवा व इतर पदभरती</small></a><a href="https://upsc.gov.in/" target="_blank" rel="noopener noreferrer">केंद्रीय लोकसेवा आयोग (UPSC)<small>केंद्रीय सेवा परीक्षा</small></a><a href="https://www.mahaswayam.gov.in/" target="_blank" rel="noopener noreferrer">महास्वयंम<small>रोजगार व कौशल्य विकास</small></a><a href="https://www.ncs.gov.in/" target="_blank" rel="noopener noreferrer">National Career Service<small>रोजगार संधी</small></a><a href="https://ssc.gov.in/" target="_blank" rel="noopener noreferrer">Staff Selection Commission<small>केंद्रीय पदभरती</small></a><a href="https://www.ibps.in/" target="_blank" rel="noopener noreferrer">IBPS<small>बँकिंग परीक्षा</small></a><a href="https://indianrailways.gov.in/" target="_blank" rel="noopener noreferrer">भारतीय रेल्वे<small>रेल्वे पदभरती माहिती</small></a><a href="https://www.apprenticeshipindia.gov.in/" target="_blank" rel="noopener noreferrer">Apprenticeship India<small>प्रशिक्षण व शिकाऊ उमेदवारी</small></a></div><small>या बाह्य लिंक आहेत. अर्ज करण्यापूर्वी अधिकृत जाहिरात, पात्रता, शुल्क व अंतिम दिनांक तपासा. अनधिकृत व्यक्तींना पैसे किंवा वैयक्तिक माहिती देऊ नका.</small></div></li>
 <li style="--tint:#006775"><a href="#marathi-literature"><span class="tile-icon" aria-hidden="true">📖</span><span class="tile-label">ई-पुस्तके वाचा</span></a></li>
-<li id="jobs-hub" class="hub-panel" hidden><div><p>अधिकृत रोजगार व पदभरती संकेतस्थळे:</p><a href="https://mpsc.gov.in/" target="_blank" rel="noopener noreferrer">महाराष्ट्र लोकसेवा आयोग (MPSC)<small>राज्य सेवा व इतर पदभरती</small></a><a href="https://upsc.gov.in/" target="_blank" rel="noopener noreferrer">केंद्रीय लोकसेवा आयोग (UPSC)<small>केंद्रीय सेवा परीक्षा</small></a><a href="https://www.mahaswayam.gov.in/" target="_blank" rel="noopener noreferrer">महास्वयंम<small>रोजगार व कौशल्य विकास</small></a><a href="https://www.ncs.gov.in/" target="_blank" rel="noopener noreferrer">National Career Service<small>रोजगार संधी</small></a><a href="https://ssc.gov.in/" target="_blank" rel="noopener noreferrer">Staff Selection Commission<small>केंद्रीय पदभरती</small></a><a href="https://www.ibps.in/" target="_blank" rel="noopener noreferrer">IBPS<small>बँकिंग परीक्षा</small></a><a href="https://indianrailways.gov.in/" target="_blank" rel="noopener noreferrer">भारतीय रेल्वे<small>रेल्वे पदभरती माहिती</small></a><a href="https://www.apprenticeshipindia.gov.in/" target="_blank" rel="noopener noreferrer">Apprenticeship India<small>प्रशिक्षण व शिकाऊ उमेदवारी</small></a><small>या बाह्य लिंक आहेत. अर्ज करण्यापूर्वी अधिकृत जाहिरात, पात्रता, शुल्क व अंतिम दिनांक तपासा. अनधिकृत व्यक्तींना पैसे किंवा वैयक्तिक माहिती देऊ नका.</small></div></li>
 <li style="--tint:#633C31"><a class="" href="digital.html"><span class="tile-icon" aria-hidden="true">💻</span><span class="tile-label">ई-ग्रंथालय</span></a></li>
 <li style="--tint:#464B72"><button class="hub-toggle" type="button" aria-expanded="false" aria-controls="about-hub">ℹ️ आमच्याविषयी थोडक्यात</button></li>
-<li id="about-hub" class="hub-panel" hidden><div class="paired-actions"><a class="" href="journey.html"><span class="tile-icon" aria-hidden="true">📷</span><span class="tile-label">आमची वाटचाल</span></a><a class="" href="about.html"><span class="tile-icon" aria-hidden="true">ℹ️</span><span class="tile-label">आमच्याविषयी</span></a></div></li>
 <li style="--tint:#873042"><a href="#proposed-website"><span class="tile-icon" aria-hidden="true">🌐</span><span class="tile-label">प्रस्तावित वेबसाइट</span></a></li>
+<li id="about-hub" class="hub-panel" hidden><div class="paired-actions subtab-grid"><a class="" href="journey.html"><span class="tile-icon" aria-hidden="true">📷</span><span class="tile-label">आमची वाटचाल</span></a><a class="" href="about.html"><span class="tile-icon" aria-hidden="true">ℹ️</span><span class="tile-label">आमच्याविषयी</span></a></div></li>
 </ul></nav>
+<script>
+(() => {
+  const menu = document.querySelector('nav.compact-nav');
+  const toggles = [...menu.querySelectorAll('.hub-toggle')];
+  let activeButton = null;
+
+  function setExpanded(button, expanded) {
+    if (!button) return;
+    button.setAttribute('aria-expanded', String(expanded));
+    document.getElementById(button.getAttribute('aria-controls')).hidden = !expanded;
+  }
+
+  function select(button) {
+    setExpanded(activeButton, false);
+    activeButton = activeButton === button ? null : button;
+    setExpanded(activeButton, true);
+  }
+
+  for (const button of toggles) {
+    button.addEventListener('click', () => select(button));
+  }
+
+  function openLinkedGuide() {
+    const id = location.hash.slice(1);
+    if (!['ai-guide', 'career-guide', 'vocational-guide', 'anchoring-guide'].includes(id)) return;
+    const guide = document.getElementById(id);
+    const panel = guide.closest('.hub-panel');
+    const button = toggles.find(toggle => toggle.getAttribute('aria-controls') === panel.id);
+    if (button && panel.hidden) select(button);
+    guide.scrollIntoView();
+  }
+
+  window.addEventListener('hashchange', openLinkedGuide);
+  openLinkedGuide();
+})();
+</script>
 
 
 
@@ -708,31 +887,12 @@ const title=decodeURIComponent(link.href.split('/wiki/')[1]);const url='https://
 </script>
 <script>
 (() => {
-  const toggles = [...document.querySelectorAll('.hub-toggle')];
-  toggles.forEach(button => button.addEventListener('click', () => {
-    const opening = button.getAttribute('aria-expanded') === 'false';
-    for (const toggle of toggles) {
-      const open = opening && toggle === button;
-      toggle.setAttribute('aria-expanded', String(open));
-      document.getElementById(toggle.getAttribute('aria-controls')).hidden = !open;
-    }
-  }));
-  function openLinkedGuide() {
-    const id = location.hash.slice(1);
-    if (!['ai-guide', 'career-guide', 'vocational-guide'].includes(id)) return;
-    const guide = document.getElementById(id);
-    if (!guide) return;
-    const panel = guide.closest('.hub-panel');
-    const button = toggles.find(toggle => toggle.getAttribute('aria-controls') === panel.id);
-    if (panel.hidden) button.click();
-    guide.scrollIntoView();
-  }
-  window.addEventListener('hashchange', openLinkedGuide);
-  openLinkedGuide();
   const sizes = new Map();
-  const elements = document.querySelectorAll('h1,h2,h3,p,li,td,th,dt,dd,small,label,input,select,button,a,summary,.tile-label,.size-control');
-  function dimension(element) {
-    return parseFloat(getComputedStyle(element).fontSize);
+  function measure() {
+    const elements = document.querySelectorAll('h1,h2,h3,p,li,td,th,dt,dd,small,label,input,select,button,a,summary,.tile-label,.size-control');
+    for (const element of elements) {
+      sizes.set(element, parseFloat(getComputedStyle(element).fontSize));
+    }
   }
   let step = 0;
   try { step = Math.max(-2, Math.min(4, Number(localStorage.getItem('pragati-font-step')) || 0)); } catch {}
@@ -743,10 +903,15 @@ const title=decodeURIComponent(link.href.split('/wiki/')[1]);const url='https://
     document.getElementById('font-down').disabled = step <= -2;
     document.getElementById('font-up').disabled = step >= 4;
   }
-  for (const element of elements) sizes.set(element, dimension(element));
-  if (step) apply();
+  if (step) requestAnimationFrame(() => {
+    if (!sizes.size) {
+      measure();
+      apply();
+    }
+  });
   for (const [id, delta] of [['font-down', -1], ['font-up', 1]]) {
     document.getElementById(id).addEventListener('click', () => {
+      if (!sizes.size) measure();
       step = Math.max(-2, Math.min(4, step + delta));
       apply();
       try { localStorage.setItem('pragati-font-step', String(step)); } catch {}
