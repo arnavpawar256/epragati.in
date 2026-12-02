@@ -109,7 +109,7 @@ nav.main.compact-nav a:not(:where(#ai-guide a,#career-guide a,#jobs-hub a)) { he
 #listen-news .radio-grid .radio-tile { display:grid !important; grid-template-columns:auto minmax(0,1fr); gap:2px 6px; text-align:start; }
 #listen-news .radio-tile .tile-icon { grid-row:span 2; }
 #listen-news .radio-tile small { grid-column:2; }
-.ebook-grid .ebook-tile > summary { min-height:64px; }
+.ebook-grid .ebook-tile > summary { min-height:48px; }
 </style>
 <style>
 .paired-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:start;margin:8px 0}
@@ -152,12 +152,7 @@ nav.main.compact-nav .hub-panel{grid-column:1/-1;padding:12px;background:#fff;bo
 <style id="home-tab-colors">
 nav.main.compact-nav > ul > li[style*="--tint"] > :is(a, .hub-toggle) {
   background-color: var(--tint) !important;
-  background-image: linear-gradient(180deg, rgba(255,255,255,.16), transparent 48%, rgba(0,0,0,.24)) !important;
-  box-shadow: inset 0 2px 0 rgba(255,255,255,.24), inset 0 -3px 0 rgba(0,0,0,.24), 0 2px 0 #202b34;
   touch-action: manipulation;
-}
-nav.main.compact-nav > ul > li[style*="--tint"] > :is(a, .hub-toggle):is(:active,[aria-expanded="true"]) {
-  box-shadow: inset 0 2px 3px rgba(0,0,0,.3), inset 0 -1px 0 rgba(255,255,255,.18);
 }
 @media (hover: hover) {
   nav.main.compact-nav > ul > li[style*="--tint"] > :is(a, .hub-toggle):hover {
@@ -262,10 +257,9 @@ nav.main.compact-nav .hub-panel .subtab-grid > details > summary {
   box-sizing: border-box;
   width: 100%;
   height: auto;
-  min-height: 77px;
-  aspect-ratio: 25 / 18;
+  min-height: 48px;
   margin: 0;
-  padding: 7px !important;
+  padding: 6px 8px !important;
   touch-action: manipulation;
   background: var(--card-fill) !important;
   color: var(--card-ink) !important;
@@ -282,14 +276,16 @@ nav.main.compact-nav .subtab-grid > details > summary {
   cursor: pointer;
   list-style: none;
   touch-action: manipulation;
+  flex-direction: row !important;
 }
 nav.main.compact-nav .subtab-grid > details > summary::-webkit-details-marker {
   display: none;
 }
 nav.main.compact-nav .subtab-grid > details > summary::after {
   content: "";
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
+  flex: none;
   border: solid currentColor;
   border-width: 0 2px 2px 0;
   transform: rotate(45deg);
@@ -299,9 +295,6 @@ nav.main.compact-nav .subtab-grid > details[open] > summary::after {
 }
 nav.main.compact-nav .practice-options > details:is(:first-child, .voice)[open] {
   grid-column: 1 / -1;
-}
-nav.main.compact-nav .practice-options > details:is(:first-child, .voice)[open] > summary {
-  aspect-ratio: auto;
 }
 nav.main.compact-nav #career-guide,
 nav.main.compact-nav #career-guide #vocational-guide {
@@ -390,16 +383,12 @@ nav.main.compact-nav #ai-guide #tools > .tile {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  min-height: 83px;
-  aspect-ratio: auto;
-  padding: 9px !important;
+  min-height: 60px;
+  padding: 6px !important;
 }
 #ai-guide #tools .ai-tool-name { font-size: .95em; }
 #ai-guide #tools small { font-size: .79em; line-height: 1.35; }
 nav.main.compact-nav #ai-guide .ai-guidance > details > summary {
-  min-height: 48px;
-  aspect-ratio: auto;
-  flex-direction: row;
   justify-content: space-between;
   text-align: start;
   padding: 7px 9px !important;
@@ -412,10 +401,6 @@ nav.main.compact-nav #ai-guide .ai-guidance > details > summary {
   nav.main.compact-nav .hub-panel { padding: 6px; }
   nav.main.compact-nav #career-guide .subtab-grid > details[open] {
     grid-column: 1 / -1;
-  }
-  nav.main.compact-nav .subtab-grid > details[open] > summary {
-    min-height: 48px;
-    aspect-ratio: auto;
   }
   nav.main.compact-nav #ai-guide #tools > .tile {
     font-size: 15px !important;
@@ -434,6 +419,43 @@ nav.main.compact-nav #ai-guide .ai-guidance > details > summary {
 }
 .catalogue-scroll { overflow-x: auto; }
 @media (min-width: 801px) { .catalogue-scroll { max-height: 65vh; } }
+</style>
+
+<style id="floral-tab-finish">
+nav.main.compact-nav > ul > li[style*="--tint"] > :is(a, .hub-toggle) {
+  --tab-petal: rgba(255,255,255,.16);
+  --tab-highlight: rgba(255,255,255,.15);
+  --tab-shade: rgba(0,0,0,.22);
+  --tab-edge: #202b34;
+}
+nav.main.compact-nav .hub-panel :is(.subtab-grid > a, summary),
+.ebook-grid .ebook-tile > summary {
+  --tab-petal: rgba(30,47,42,.10);
+  --tab-highlight: rgba(255,255,255,.46);
+  --tab-shade: rgba(27,47,54,.08);
+  --tab-edge: rgba(27,47,54,.24);
+}
+nav.main.compact-nav > ul > li[style*="--tint"] > :is(a, .hub-toggle),
+nav.main.compact-nav .hub-panel :is(.subtab-grid > a, summary),
+.ebook-grid .ebook-tile > summary {
+  --tab-petals:
+    radial-gradient(ellipse 8% 19% at 50% 29%, var(--tab-petal) 82%, transparent 100%),
+    radial-gradient(ellipse 19% 8% at 71% 50%, var(--tab-petal) 82%, transparent 100%),
+    radial-gradient(ellipse 8% 19% at 50% 71%, var(--tab-petal) 82%, transparent 100%),
+    radial-gradient(ellipse 19% 8% at 29% 50%, var(--tab-petal) 82%, transparent 100%),
+    radial-gradient(circle at center, var(--tab-petal) 8%, transparent 10%);
+  background-image: var(--tab-petals), linear-gradient(180deg, var(--tab-highlight), transparent 45%, var(--tab-shade)) !important;
+  background-position: right 2px top 1px !important;
+  background-size: 32px 32px, 32px 32px, 32px 32px, 32px 32px, 32px 32px, 100% 100% !important;
+  background-repeat: no-repeat !important;
+  border-radius: 8px !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.38), inset 0 -2px 0 var(--tab-shade), 0 2px 0 var(--tab-edge);
+}
+nav.main.compact-nav > ul > li[style*="--tint"] > :is(a, .hub-toggle):is(:active, [aria-expanded="true"]),
+nav.main.compact-nav .hub-panel :is(.subtab-grid > a:active, summary:active, details[open] > summary),
+.ebook-grid .ebook-tile:is([open], :active) > summary {
+  box-shadow: inset 0 2px 3px var(--tab-edge);
+}
 </style>
 </head>
 <body class="">
