@@ -486,6 +486,15 @@ nav.main button.pv-glow { outline: 2px solid #d9b44a; outline-offset: -3px; anim
 #pv-reader-actions{display:grid;gap:10px;margin:16px 0;text-align:left}#pv-reader-actions .pv-action{display:flex!important;flex-direction:column;gap:4px;padding:12px!important;border-radius:10px;border:2px solid #0003;text-decoration:none;line-height:1.4;box-shadow:0 2px 0 #0003}#pv-reader-actions .pv-action small{color:inherit;font-size:.85em}#pv-reader-actions .pv-register{background:#175bbd!important;color:white!important}#pv-reader-actions .pv-time{background:#ffda45!important;color:#392c00!important}#pv-reader-actions .pv-daily{background:#287b43!important;color:white!important}#pv-reader-guide summary{cursor:pointer;padding:12px;border-radius:8px;font-weight:700;background:#edf4f6!important;color:#173c45!important}#pv-reader-guide .pv-guide-body{padding:10px;background:white;border:1px solid #c5d5cf;border-radius:8px}#pv-reader-guide .pv-in,#pv-reader-guide .pv-out{display:inline-block;padding:3px 10px;border-radius:5px;color:white}#pv-reader-guide .pv-in{background:#238447}#pv-reader-guide .pv-out{background:#bf3838}
 </style>
 <meta name="pragati-release" content="20261208-2324"/>
+
+<!-- e Pragati PWA v1.0 -->
+<link rel="manifest" href="./epragati.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="./epragati-icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./epragati-icon-192.png">
+<meta name="theme-color" content="#064e50">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="e Pragati">
+<script>if ('serviceWorker' in navigator && window.isSecureContext) { window.addEventListener('load', function () { navigator.serviceWorker.register('./epragati-sw.js', {updateViaCache:'none'}).catch(function(e){console.warn('e Pragati PWA:',e);}); }); }</script>
 </head>
 <body class="">
 <a class="skip" href="#content">मुख्य मजकुराकडे जा</a>
