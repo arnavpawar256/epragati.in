@@ -1,1 +1,37 @@
-<!doctype html><html lang="mr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#145a32"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ज्ञानदीप अभ्यासिका"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><title>ज्ञानदीप अभ्यासिका</title><style>body{font-family:system-ui,sans-serif;background:#eef6ef;text-align:center;color:#145a32;margin:0;padding:24px}main{max-width:420px;margin:30px auto;background:white;padding:24px;border-radius:20px}img{width:120px;border-radius:22px}a{display:block;background:#145a32;color:white;padding:16px;border-radius:12px;text-decoration:none;font-weight:bold}p{line-height:1.6}</style></head><body><main><img src="icon-192.png" alt="DSR"><h1>ज्ञानदीप अभ्यासिका</h1><p>प्रगती वाचनालय, शिरगाव</p><a href="https://script.google.com/macros/s/AKfycbyndc2i5a5TwqdVCt2A03BdzRknvZ4JWtJ8W6ciCm6qiK8DFNOA4SNhnuftivZe5EH5zA/exec">अभ्यासिका App उघडा</a><p>उपस्थिती नोंदविण्यासाठी इंटरनेट आवश्यक आहे.</p></main><script>if('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(console.error);</script></body></html>
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ज्ञानदीप अभ्यासिका</title>
+
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#145A32">
+
+<script>
+const appURL = "https://script.google.com/macros/s/AKfycbyndc2i5a5TwqdVCt2A03BdzRknvZ4JWtJ8W6ciCm6qiK8DFNOA4SNhnuftivZe5EH5zA/exec";
+
+if (window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true) {
+    window.location.replace(appURL);
+}
+
+if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js');
+}
+</script>
+</head>
+
+<body style="background:#145A32;color:white;text-align:center;font-family:Arial;padding:30px">
+
+<img src="icon-192.png" width="120" alt="DSR">
+
+<h2>ज्ञानदीप अभ्यासिका</h2>
+
+<a href="https://script.google.com/macros/s/AKfycbyndc2i5a5TwqdVCt2A03BdzRknvZ4JWtJ8W6ciCm6qiK8DFNOA4SNhnuftivZe5EH5zA/exec" style="color:white">
+अभ्यासिका उघडा
+</a>
+
+</body>
+</html>
