@@ -503,6 +503,26 @@ nav.main button.pv-glow { outline: 2px solid #d9b44a; outline-offset: -3px; anim
 #pv-reader-actions{display:grid;gap:10px;margin:16px 0;text-align:left}#pv-reader-actions .pv-action{display:flex!important;flex-direction:column;gap:4px;padding:12px!important;border-radius:10px;border:2px solid #0003;text-decoration:none;line-height:1.4;box-shadow:0 2px 0 #0003}#pv-reader-actions .pv-action small{color:inherit;font-size:.85em}#pv-reader-actions .pv-register{background:#175bbd!important;color:white!important}#pv-reader-actions .pv-time{background:#ffda45!important;color:#392c00!important}#pv-reader-actions .pv-daily{background:#287b43!important;color:white!important}#pv-reader-guide summary{cursor:pointer;padding:12px;border-radius:8px;font-weight:700;background:#edf4f6!important;color:#173c45!important}#pv-reader-guide .pv-guide-body{padding:10px;background:white;border:1px solid #c5d5cf;border-radius:8px}#pv-reader-guide .pv-in,#pv-reader-guide .pv-out{display:inline-block;padding:3px 10px;border-radius:5px;color:white}#pv-reader-guide .pv-in{background:#238447}#pv-reader-guide .pv-out{background:#bf3838}
 </style>
 <meta name="pragati-release" content="20261210-1305"/>
+<style id="mobile-header-width-fix">
+@media (max-width: 800px) {
+ html, body { width:100% !important; min-width:0 !important; max-width:100% !important; margin:0 !important; box-sizing:border-box; }
+ body { display:block !important; }
+ body > .identity-motto, body > .topbar, body > main, body > footer { width:100% !important; min-width:0 !important; max-width:100% !important; margin-inline:auto !important; box-sizing:border-box; }
+ body > .topbar { display:grid !important; grid-template-columns: minmax(48px,64px) minmax(0,1fr) !important; grid-template-rows:auto auto auto; gap:8px !important; padding:12px !important; align-items:center !important; }
+ body > .topbar > img { grid-column:1; grid-row:1; width:100% !important; height:auto !important; max-width:64px !important; }
+ body > .topbar > .name { grid-column:2; grid-row:1; display:block !important; width:100% !important; min-width:0 !important; max-width:100% !important; white-space:normal !important; word-break:normal !important; overflow-wrap:normal !important; }
+ body > .topbar .library-title { font-size:clamp(18px,5.5vw,26px) !important; line-height:1.35 !important; word-break:normal !important; overflow-wrap:normal !important; }
+ body > .topbar .name small { font-size:clamp(13px,3.7vw,17px) !important; line-height:1.5 !important; }
+ body > .topbar > .language-picker, body > .topbar > .size-control { grid-column:1/-1 !important; justify-self:center !important; display:flex !important; align-items:center !important; justify-content:center !important; flex-wrap:wrap !important; gap:8px !important; width:100% !important; min-width:0 !important; max-width:100% !important; margin:0 !important; }
+ body > .topbar > .language-picker { grid-row:2; }
+ body > .topbar > .size-control { grid-row:3; }
+ body > .topbar #site-language { width:auto !important; max-width:80% !important; font-size:18px !important; }
+ body > .topbar .size-control button { flex:0 0 auto; min-width:44px; }
+ body > .identity-motto .top-motto { font-size:clamp(18px,5vw,24px) !important; }
+ nav.main.compact-nav, nav.main.compact-nav > ul { width:100% !important; min-width:0 !important; max-width:100% !important; box-sizing:border-box; }
+ nav.main.compact-nav > ul { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+}
+</style>
 </head>
 <body class="">
 <a class="skip" href="#content">मुख्य मजकुराकडे जा</a>
