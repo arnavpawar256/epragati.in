@@ -523,6 +523,22 @@ nav.main button.pv-glow { outline: 2px solid #d9b44a; outline-offset: -3px; anim
  nav.main.compact-nav > ul { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
 }
 </style>
+<style id="pragati-pwa-layout-fix">
+@media (display-mode: standalone) and (max-width: 800px) {
+ html, body { width:100% !important; min-width:0 !important; max-width:100% !important; margin:0 !important; -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+ body > .identity-motto, body > .topbar, body > main { width:100% !important; max-width:100% !important; min-width:0 !important; margin-inline:0 !important; box-sizing:border-box; }
+ body > .topbar { display:grid !important; grid-template-columns:64px minmax(0,1fr) !important; gap:8px !important; padding:12px !important; }
+ body > .topbar > img { width:64px !important; height:64px !important; }
+ body > .topbar > .name { min-width:0; width:100%; font-size:23px !important; overflow-wrap:normal; word-break:normal; }
+ body > .topbar .library-title { font-size:23px !important; line-height:1.35; }
+ body > .topbar .name small { font-size:15px !important; line-height:1.45; }
+ body > .topbar > .language-picker, body > .topbar > .size-control { grid-column:1/-1; justify-self:center; margin:0 !important; width:auto !important; max-width:100%; font-size:16px !important; }
+ body > .topbar > .size-control { display:flex !important; flex-direction:row !important; flex-wrap:nowrap !important; align-items:center; justify-content:center; gap:8px; }
+ body > .topbar #site-language, body > .topbar .size-control button { font-size:16px !important; min-height:44px; }
+ body > main { padding-inline:12px !important; }
+ nav.main.compact-nav > ul { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+}
+</style>
 </head>
 <body class="">
 <a class="skip" href="#content">मुख्य मजकुराकडे जा</a>
@@ -1262,14 +1278,17 @@ loadEvents();
 <script>
 (() => {
   const sizes = new Map();
+  const appMode = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  const fontKey = appMode ? 'pragati-pwa-font-step-v2' : 'pragati-font-step';
   function measure() {
     const elements = document.querySelectorAll('h1,h2,h3,p,li,td,th,dt,dd,small,label,input,select,button,a,summary,.tile-label,.size-control');
     for (const element of elements) {
+      if (appMode && element.closest(".topbar")) continue;
       sizes.set(element, parseFloat(getComputedStyle(element).fontSize));
     }
   }
   let step = 0;
-  try { step = Math.max(-2, Math.min(4, Number(localStorage.getItem('pragati-font-step')) || 0)); } catch {}
+  try { step = Math.max(-2, Math.min(4, Number(localStorage.getItem(fontKey)) || 0)); } catch {}
   function apply() {
     for (const [element, base] of sizes) {
       element.style.setProperty('font-size', base * (1 + step * 0.12) + 'px', 'important');
@@ -1288,7 +1307,7 @@ loadEvents();
       if (!sizes.size) measure();
       step = Math.max(-2, Math.min(4, step + delta));
       apply();
-      try { localStorage.setItem('pragati-font-step', String(step)); } catch {}
+      try { localStorage.setItem(fontKey, String(step)); } catch {}
     });
   }
 })();
