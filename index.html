@@ -529,6 +529,17 @@ nav.main button.pv-glow { outline: 2px solid #d9b44a; outline-offset: -3px; anim
 <script id="ep-new-tabs-script">
 (()=>{let deferred=null;const installed=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;});document.addEventListener('DOMContentLoaded',()=>{const b=document.getElementById('ep-android-install'),status=document.getElementById('ep-android-status');function done(){b.disabled=true;b.textContent='✓ ॲप स्थापित झाले आहे';deferred=null;}if(installed())done();window.addEventListener('appinstalled',done);b.addEventListener('click',async()=>{if(installed()){done();return;}if(deferred){const p=deferred;deferred=null;try{await p.prompt();const r=await p.userChoice;status.textContent=r.outcome==='accepted'?'स्थापना स्वीकारली आहे. मुख्य स्क्रीन तपासा.':'स्थापना रद्द केली.';return;}catch(e){console.warn(e);}}status.textContent='Chrome मध्ये ⋮ → Install app किंवा Add to Home screen निवडा.';});});})();
 </script>
+<style id="pvt-welcome-style">
+nav.main.compact-nav #pvt-welcome .pvt-actions a.pvt-register-link{background:#234475!important;color:white!important;border-color:#17324d!important}
+#pvt-welcome{max-width:760px;margin:0 auto;padding:clamp(10px,3vw,24px);background:#fffdf7;color:#17324d;border:1px solid #c8d8d0;border-radius:14px;line-height:1.65;overflow-wrap:break-word}#pvt-welcome header,#pvt-welcome footer{text-align:center;background:transparent;color:#17324d}#pvt-welcome h2,#pvt-welcome h3{color:#234475;margin:.6em 0}#pvt-welcome header strong,#pvt-welcome footer strong{color:#92520b}#pvt-welcome .pvt-hours{background:#eaf5ed;color:#176747;padding:12px;border-radius:10px;text-align:center}#pvt-welcome .pvt-hours p{margin:5px 0}#pvt-welcome .pvt-actions{margin:12px 0}nav.main.compact-nav #pvt-welcome .pvt-actions a{background:#21643a!important;color:white!important;border:1px solid #174a34!important;display:block!important;height:auto!important;min-height:48px;padding:12px!important;text-align:center}nav.main.compact-nav #pvt-welcome details summary{cursor:pointer;background:#eaf0f8!important;color:#234475!important;padding:12px;border:1px solid #8da4bc;border-radius:8px;font-weight:700}#pvt-welcome details ul{display:block;padding-inline-start:1.5em;list-style:disc}#pvt-welcome details li{margin:.35em 0;list-style:disc}#pvt-welcome footer a{height:auto!important}#pvt-welcome .pvt-register-note{padding:10px;background:#eef3f8;border-radius:8px}
+</style>
+<style id="pvt-3d-tabs">
+nav.main.compact-nav > ul > li > button[aria-controls="pvt-welcome-hub"],nav.main.compact-nav #pvt-welcome .pvt-actions a,nav.main.compact-nav #pvt-welcome details summary{border-radius:10px!important;box-shadow:inset 0 2px 0 #ffffff65,inset 0 -3px 0 #0003,0 4px 0 #163b35,0 6px 9px #0002!important;background-image:linear-gradient(180deg,#ffffff26,transparent 50%,#0002)!important;margin-bottom:5px;}
+nav.main.compact-nav #pvt-welcome .pvt-actions a.pvt-register-link{box-shadow:inset 0 2px 0 #ffffff65,inset 0 -3px 0 #0003,0 4px 0 #142c50,0 6px 9px #0002!important;}
+nav.main.compact-nav #pvt-welcome details summary{box-shadow:inset 0 2px 0 #fff,0 3px 0 #8da4bc!important;}
+nav.main.compact-nav > ul > li > button[aria-controls="pvt-welcome-hub"]:active,nav.main.compact-nav #pvt-welcome .pvt-actions a:active{transform:translateY(3px);box-shadow:inset 0 2px 4px #0004!important;}
+#pvt-welcome .pvt-book-icon{font-size:2rem;text-align:center}#pvt-welcome>h3,#pvt-welcome>p{text-align:center}#pvt-welcome .pvt-actions{margin:16px 0}
+</style>
 </head>
 <body class="">
 <a class="skip" href="#content">मुख्य मजकुराकडे जा</a>
@@ -543,8 +554,29 @@ nav.main button.pv-glow { outline: 2px solid #d9b44a; outline-offset: -3px; anim
 <a class="direct-mobile-view" id="direct-mobile-view" target="_top" hidden>स्क्रोल अडत असल्यास पान थेट उघडा ↗</a>
 
 <nav aria-label="मुख्य मेनू" class="main compact-nav"><ul>
-<li style="--tint:#21643a"><a href="https://script.google.com/macros/s/AKfycbwl7iirSLV6ntIEFO-Y9dbdP4JcpiNPsM7CNcyK-gt_648Zi_mB8-B-d8L-fQqroCSSdg/exec" target="_blank" rel="noopener noreferrer">प्रगती वाचनतास शिरगाव</a></li>
+<li style="--tint:#21643a"><button class="hub-toggle" type="button" aria-expanded="false" aria-controls="pvt-welcome-hub">प्रगती वाचनतास शिरगाव</button></li>
 <li style="--tint:#344B83"><button class="hub-toggle" type="button" aria-expanded="false" aria-controls="dsr-hub">🎓 ज्ञानदीप अभ्यासिका</button></li>
+<li id="pvt-welcome-hub" class="hub-panel" hidden>
+<article id="pvt-welcome" lang="mr" aria-labelledby="pvt-welcome-title">
+<header><div aria-hidden="true" class="pvt-book-icon">📖</div><h2 id="pvt-welcome-title">प्रगती वाचनतास, शिरगाव</h2><p>प्रगती सार्वजनिक वाचनालय, शिरगाव</p><strong>आजची नवीन पिढी सुसंस्कृत घडवूया!</strong></header>
+<h3>वाचन संस्कृतीच्या संवर्धनासाठी एक अभिनव उपक्रम</h3>
+<p>प्रगती वाचनतास उपक्रमात आपले स्वागत आहे!</p>
+<div class="pvt-hours"><strong>सामूहिक वाचनतास : दररोज सायंकाळी ७ ते ८</strong><p>अन्य वेळी व कोणत्याही योग्य ठिकाणाहून वाचनाची नोंद करता येईल.</p></div>
+
+<details><summary>प्रगती वाचनतास – संपूर्ण संकल्पना व उद्दिष्टे</summary>
+<p>आजच्या डिजिटल युगात मोबाईल, समाजमाध्यमे आणि मनोरंजनाच्या विविध साधनांमुळे मुलांचे पुस्तक वाचन कमी होत आहे. विद्यार्थ्यांमध्ये नियमित वाचनाची आवड निर्माण व्हावी, त्यांचे ज्ञान समृद्ध व्हावे, विचारशक्ती विकसित व्हावी आणि सुसंस्कृत पिढी घडावी, या उद्देशाने प्रगती सार्वजनिक वाचनालय, शिरगाव यांच्या वतीने ‘प्रगती वाचनतास’ हा अभिनव उपक्रम सुरू करण्यात आला आहे.</p>
+<h3>उपक्रमाची संकल्पना</h3><p>दररोज आपल्या दैनंदिन जीवनातील काही वेळ पुस्तक वाचनासाठी राखून ठेवणे, वाचनात सातत्य निर्माण करणे आणि वाचन ही जीवनशैली बनवणे, ही या उपक्रमाची मूलभूत संकल्पना आहे.</p><p>दररोज सायंकाळी ७ ते ८ या वेळेत वाचनालयात जास्तीत जास्त विद्यार्थी आणि नागरिकांनी एकत्र येऊन पुस्तकांचे वाचन करावे, असे अपेक्षित आहे. गावात वाचनाचे सकारात्मक वातावरण निर्माण करणे हा त्यामागील प्रमुख उद्देश आहे.</p><p>मात्र, हा उपक्रम केवळ एका तासापुरता किंवा वाचनालयाच्या परिसरापुरता मर्यादित नाही. वाचक आपल्या घरी, शाळेत, महाविद्यालयात किंवा अन्य योग्य ठिकाणी, दिवसभरात आपल्या सोयीच्या कोणत्याही वेळी वाचन करून त्याची नोंद करू शकतात.</p>
+<h3>उपक्रमाची प्रमुख उद्दिष्टे</h3><ul><li>विद्यार्थ्यांमध्ये नियमित वाचनाची सवय निर्माण करणे.</li><li>पुस्तकांशी मैत्री आणि ज्ञानार्जनाची आवड वाढविणे.</li><li>एकाग्रता, आकलनशक्ती, कल्पनाशक्ती आणि विचारक्षमता विकसित करणे.</li><li>मोबाईलचा अनावश्यक वापर कमी करून वेळेचा विधायक उपयोग करणे.</li><li>भाषा, शब्दसंपत्ती आणि अभिव्यक्ती कौशल्य समृद्ध करणे.</li><li>गावामध्ये व्यापक वाचन संस्कृती रुजविणे.</li><li>ज्ञानसंपन्न, विवेकी आणि सुसंस्कृत नवीन पिढी घडविणे.</li></ul>
+<h3>वाचन संस्कृतीला आधुनिक तंत्रज्ञानाची जोड</h3><p>या उपक्रमासाठी स्वतंत्र ‘प्रगती वाचनतास’ (Pragati Reading Hour – PVT) वेब ॲप विकसित करण्यात आले आहे. या प्रणालीद्वारे पुढील सुविधा उपलब्ध करून देण्यात येत आहेत.</p><ul><li>प्रत्येक वाचकाला स्वतंत्र PVT नोंदणी क्रमांक.</li><li>दिवसभरात कोणत्याही वेळी वाचनाची नोंद.</li><li>वाचलेल्या पुस्तकाचे व लेखकाचे नाव नोंदविणे.</li><li>वाचनाचा कालावधी आणि वाचलेल्या पृष्ठांची नोंद.</li><li>वैयक्तिक वाचन प्रगतीचा आढावा.</li><li>साप्ताहिक व मासिक वाचन अहवाल.</li><li>नियमित सहभागासाठी डिजिटल सहभाग प्रमाणपत्रे.</li></ul><p>तंत्रज्ञानाचा उपयोग केवळ मनोरंजनासाठी न करता ज्ञानार्जनासाठी करण्याचा हा एक विधायक प्रयत्न आहे.</p>
+<h3>पालक आणि शिक्षकांची भूमिका</h3><p>विद्यार्थ्यांना वाचनासाठी प्रोत्साहन देणे, त्यांना आवडीची पुस्तके उपलब्ध करून देणे आणि त्यांच्या वाचनातील सातत्य वाढविण्यास मदत करणे यासाठी पालक व शिक्षकांचा सक्रिय सहभाग महत्त्वाचा आहे. पालकांनीही स्वतः नियमित वाचन करून मुलांसमोर आदर्श निर्माण करावा.</p>
+<h3>सर्वांसाठी खुला उपक्रम</h3><p>हा उपक्रम केवळ शालेय विद्यार्थ्यांसाठी नसून महाविद्यालयीन विद्यार्थी, स्पर्धा परीक्षार्थी, शिक्षक, पालक, ज्येष्ठ नागरिक आणि सर्व वाचनप्रेमींसाठी खुला आहे. वाचक जगात कोणत्याही ठिकाणी असला तरी या डिजिटल प्रणालीच्या माध्यमातून उपक्रमात सहभागी होऊ शकतो.</p><p><strong>प्रगती वाचनतास ही केवळ पुस्तक वाचनाची नोंद ठेवणारी प्रणाली नसून, वाचनाची सवय निर्माण करणारी आणि सामाजिक परिवर्तनाला चालना देणारी एक लोकचळवळ आहे.</strong></p>
+<h3>आजच उपक्रमात सहभागी व्हा!</h3><p>जास्तीत जास्त विद्यार्थी व नागरिकांनी या उपक्रमात सहभागी व्हावे आणि शिरगावची ओळख एक वाचनप्रेमी व ज्ञानसमृद्ध गाव म्हणून निर्माण करण्यासाठी योगदान द्यावे, असे आवाहन करण्यात येत आहे.</p></details>
+<div class="pvt-actions"><a href="https://script.google.com/macros/s/AKfycbwl7iirSLV6ntIEFO-Y9dbdP4JcpiNPsM7CNcyK-gt_648Zi_mB8-B-d8L-fQqroCSSdg/exec" target="_blank" rel="noopener noreferrer">नोंदणीकृत वाचक – लॉगिन करा</a></div>
+<div class="pvt-actions"><a class="pvt-register-link" href="https://docs.google.com/forms/d/e/1FAIpQLSf4NTTD6beyUtBl1Nq5mM9TP3FWEcB8FynrU4qUKKyNiYOtFg/viewform" target="_blank" rel="noopener noreferrer">नवीन वाचक नोंदणी</a></div>
+
+
+<footer><strong>चला, पुस्तकांशी मैत्री करूया! दररोज वाचूया, ज्ञानाने समृद्ध होऊया!</strong><p>प्रगती सार्वजनिक वाचनालय, शिरगाव<br>ता. वाळवा, जि. सांगली – ४१६३१३</p><p>ज्ञानं सर्वार्थ साधनम्</p><a href="https://epragati.in">www.epragati.in</a></footer>
+</article></li>
 <li id="dsr-hub" class="hub-panel" hidden>
 <section id="dsr-study-room" aria-labelledby="dsr-heading">
 <style>
